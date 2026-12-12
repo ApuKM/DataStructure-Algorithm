@@ -9,8 +9,8 @@ function destructureUser(user) {
   return `${name} ${lastName} is ${age} years old.`;
 }
 
-const user = { firstName: "Sara", lastName: "Khan", age: 25 };
-console.log(destructureUser(user));
+// const user = { firstName: "Sara", lastName: "Khan", age: 25 };
+// console.log(destructureUser(user));
 
 // Problem 27: Merge Arrays with Spread  [Easy]
 // Description: Write a function mergeArrays(...arrays) that accepts any number of arrays and merges them into one using the spread operator.
@@ -39,6 +39,31 @@ function delay(ms) {
 delay(1000)
   .then(() => {
     console.log("1 sec");
-    return delay(2000);  //This helps us execute asynchronous operations sequentially.
+    return delay(2000); //This helps us execute asynchronous operations sequentially.
   })
   .then(() => console.log("3 sec"));
+
+// Problem 29: Async/Await Fetch Simulation  [Medium]
+// Description: Write an async function getUserData(id) that simulates fetching user data by awaiting a Promise that resolves after 500ms with a mock user object.
+// Example:
+// await getUserData(1);// returns {id:1, name:'Test User'}
+// Hint: Use async/await with a Promise that wraps setTimeout.
+
+async function getUserData(id) {
+  const user = await new Promise((resolve) =>
+    setTimeout(() => resolve({ id, name: "Test User" })),
+  );
+  return user;
+}
+// const user = await getUserData(1);
+// console.log(user);
+
+// Problem 30: Optional Chaining & Nullish Coalescing  [Easy]
+// Description: Given a nested object that may have missing properties, safely access a deeply nested value using optional chaining (?.) and provide a default using nullish coalescing (??).
+// Example:
+// const user = {profile: null};const city = user?.profile?.address?.city ?? 'Unknown';// Output: 'Unknown'
+// Hint: Chain ?. for each level; use ?? for the fallback.
+
+const user = { profile: null };
+const city = user?.profile?.address?.city ?? "Unknown";
+console.log(city);
