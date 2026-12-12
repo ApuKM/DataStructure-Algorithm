@@ -8,7 +8,7 @@ function sumArray(arr) {
   const total = arr.reduce((acc, data) => acc + data, 0);
   return total;
 }
-console.log(sumArray([1, 2, 3, 4, 5]));
+// console.log(sumArray([1, 2, 3, 4, 5]));
 
 // Problem 12: Find Maximum Value in Array  [Easy]
 // Description: Write a function findMax(arr) that returns the largest number in an array without using Math.max().
@@ -25,7 +25,7 @@ function findMax(arr) {
   }
   return max;
 }
-console.log(findMax([3, 1, 7, 2, 9]));
+// console.log(findMax([3, 1, 7, 2, 9]));
 
 // Problem 13: Remove Duplicates from Array  [Easy]
 // Description: Write a function removeDuplicates(arr) that returns a new array with duplicate values removed.
@@ -38,7 +38,7 @@ function removeDuplicates(arr) {
   const newArr = [...set];
   return newArr;
 }
-console.log(removeDuplicates([1, 2, 2, 3, 3, 4]));
+// console.log(removeDuplicates([1, 2, 2, 3, 3, 4]));
 
 // Problem 14: Flatten a Nested Array  [Medium]
 // Description: Write a function flattenArray(arr) that flattens one level of a nested array.
@@ -51,7 +51,7 @@ function flattenArray(arr) {
     return acc.concat(curr);
   }, []);
 }
-console.log(flattenArray([1, [2, 3], [4, 5]]));
+// console.log(flattenArray([1, [2, 3], [4, 5]]));
 
 // Problem 15: Chunk an Array  [Medium]
 // Description: Write a function chunkArray(arr, size) that splits an array into chunks of a given size.
@@ -69,4 +69,4 @@ function chunkArray(arr, size) {
   }
   return newArr;
 }
-console.log(chunkArray([1, 2, 3, 4, 5], 2));
+// console.log(chunkArray([1, 2, 3, 4, 5], 2));
