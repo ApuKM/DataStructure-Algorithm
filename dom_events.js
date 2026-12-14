@@ -4,19 +4,75 @@
 // const debouncedSearch = debounce(search, 300);// Fires only once after user stops typing for 300ms
 // Hint: Use clearTimeout and setTimeout.
 
-function debounce(fn, delay){
-     let timer;
+function debounce(fn, delay) {
+  let timer;
 
-     return function(...args){
-          clearTimeout(timer)
-          timer = setTimeout(() => {
-               fn.apply(this, args)
-          }, delay)
-     }
+  return function (...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      fn.apply(this, args);
+    }, delay);
+  };
 }
 
-function search(query){
-     console.log("Query:", query)
+function search(query) {
+  console.log("Query:", query);
 }
 const debouncedSearch = debounce(search, 300);
-debouncedSearch("Rea")
+debouncedSearch("Rea");
+
+// Problem 32: Throttle Function  [Medium]
+// Description: Write a throttle(fn, limit) function that ensures fn is called at most once every limit milliseconds.
+// Example:
+// const throttledScroll = throttle(onScroll, 200);// Fires at most once every 200ms during scroll
+// Hint: Track the last call time with Date.now().
+
+function throttle(fn, limit) {
+  let lastCall = 0;
+
+  return function (...args) {
+    const now = Date.now();
+    if (now - lastCall >= limit) {
+      time = now;
+      fn.apply(this, args);
+    }
+  };
+}
+
+function onScroll() {
+  console.log("Scroll event executed");
+}
+
+const throttledScroll = throttle(onScroll, 200);
+throttledScroll();
+
+// Problem 33: Deep Clone an Object  [Medium]
+// Description: Write a function deepClone(obj) that returns a deep copy of a plain object without using JSON.parse/JSON.stringify.
+// Example:
+// const a = {x: {y: 1}};const b = deepClone(a);b.x.y = 99;// a.x.y is still 1
+// Hint: Use recursion and check for object/array types.
+
+function deepClone(obj){
+     if(obj === null || typeof obj !== "object"){
+          return obj
+     }
+     
+     const clone = Array.isArray(obj) ? [] : {}
+
+     for(key in obj){
+          clone[key] = deepClone(obj[key])
+     }
+
+     return clone;
+}
+const a = {
+  x: {
+    y: 1
+  }
+};
+
+const b = deepClone(a);
+b.x.y = 99;
+
+console.log(a.x.y);
+console.log(b.x.y);
