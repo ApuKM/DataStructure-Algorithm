@@ -52,23 +52,23 @@ throttledScroll();
 // const a = {x: {y: 1}};const b = deepClone(a);b.x.y = 99;// a.x.y is still 1
 // Hint: Use recursion and check for object/array types.
 
-function deepClone(obj){
-     if(obj === null || typeof obj !== "object"){
-          return obj
-     }
-     
-     const clone = Array.isArray(obj) ? [] : {}
+function deepClone(obj) {
+  if (obj === null || typeof obj !== "object") {
+    return obj;
+  }
 
-     for(key in obj){
-          clone[key] = deepClone(obj[key])
-     }
+  const clone = Array.isArray(obj) ? [] : {};
 
-     return clone;
+  for (key in obj) {
+    clone[key] = deepClone(obj[key]);
+  }
+
+  return clone;
 }
 const a = {
   x: {
-    y: 1
-  }
+    y: 1,
+  },
 };
 
 const b = deepClone(a);
@@ -76,3 +76,53 @@ b.x.y = 99;
 
 console.log(a.x.y);
 console.log(b.x.y);
+
+// Problem 34: Event Emitter  [Medium]
+// Description: Build a simple EventEmitter class with on(event, listener), emit(event, ...args), and off(event, listener) methods.
+// Example:
+// const emitter = new EventEmitter();emitter.on('greet', name => console.log('Hello ' + name));emitter.emit('greet', 'Sara'); // Hello Sara
+// Hint: Store listeners in an object where keys are event names and values are arrays of functions.
+
+class EventEmitter {
+  constructor() {
+    this.events = {};
+  }
+
+  on(event, callback) {
+    if (!this.events[event]) {
+      this.events[event] = [];
+    }
+    this.events[event].push(callback);
+  }
+
+  emit(event, ...args) {
+    if (!this.events[event]) return;
+
+    this.events[event].forEach((callback) => {
+      callback(...args);
+    });
+  }
+
+  off(event, callback) {
+    if (!this.events[event]) return;
+
+    this.events[event] = this.events[event].filter(
+      (listener) => callback !== listener,
+    );
+  }
+}
+
+const emmiter = new EventEmitter();
+
+function greet(name) {
+  console.log(`Hello, ${name}!`);
+}
+
+function welcome(name) {
+  console.log(`Welcome, ${name}!`);
+}
+
+emmiter.on("greeting", greet);
+emmiter.on("greeting", welcome);
+emmiter.emit("greeting", "Apu");
+emmiter.off("greeting", greet);
