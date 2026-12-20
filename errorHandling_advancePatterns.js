@@ -96,9 +96,9 @@ const p1 = Promise.resolve("A");
 const p2 = Promise.resolve("B");
 const p3 = Promise.resolve("C");
 
-myPromiseAll([p1, p2, p3])
-  .then((results) => console.log(results))
-  .catch((error) => console.log(error));
+// myPromiseAll([p1, p2, p3])
+//   .then((results) => console.log(results))
+//   .catch((error) => console.log(error));
 
 // Problem 39: Flatten Object (Deep)  [Medium]
 // Description: Write a function flattenObject(obj) that takes a deeply nested object and returns a flat object with dot-notation keys.
@@ -121,4 +121,31 @@ function flattenObject(obj, parentKey = "", result = {}) {
   return result;
 }
 
-console.log(flattenObject({ a: { b: { c: 1 } } }));
+// console.log(flattenObject({ a: { b: { c: 1 } } }));
+
+// Problem 40: Group Array by Property  [Medium]
+// Description: Write a function groupBy(arr, key) that groups an array of objects by a given property key.
+// Example:
+// groupBy([{type:'fruit',name:'apple'},{type:'veg',name:'carrot'},{type:'fruit',name:'mango'}], 'type')// {fruit: [...], veg: [...]}
+// Hint: Use reduce() and build an object where each key maps to an array.
+
+function groupBy(arr, key) {
+  return arr.reduce((acc, item) => {
+    const property = item[key];
+    // console.log(property)
+    if (!acc[property]) {
+      acc[property] = [];
+    }
+    acc[property].push(item);
+
+    return acc;
+  }, {});
+}
+
+const products = [
+  { type: "fruit", name: "apple" },
+  { type: "veg", name: "carrot" },
+  { type: "fruit", name: "mango" },
+];
+
+console.log(groupBy(products, "type"));
